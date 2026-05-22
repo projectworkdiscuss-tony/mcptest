@@ -1,0 +1,61 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: sap-fit-gap-analyst-agent
+  version: 1.0.0
+
+type: agent
+
+container:
+  buildPath: .
+  port: 5000
+
+agentCard:
+  name: SAP Fit-Gap Analyst
+  version: 1.0.0
+  description: >
+    SAP Enterprise Architect AI Agent that maps customer business requirements to
+    SAP Reference Business Architecture, classifies each requirement as Fit/Partial Fit/Gap,
+    recommends standard SAP solutions or BTP extensions, and generates structured
+    Markdown Fit-Gap reports with Fast Track implementation approaches.
+  capabilities:
+    skills:
+      - name: fit-gap-analysis
+        description: >
+          Accepts customer business requirements, maps them to SAP RBA using ekx_bp_mapping,
+          identifies standard SAP coverage via ekx_fit_gap, queries LeanIX for landscape context,
+          classifies each requirement, and generates a complete Fit-Gap report.
+      - name: interactive-qa
+        description: >
+          After report generation, answers follow-up questions about specific requirements,
+          classifications, or recommendations using retained session context.
+  authentication:
+    type: bearer
+  streaming:
+    enabled: false
+  model: gpt-4o
+
+models:
+  - executableId: azure-openai
+    name: gpt-4o
+    version: "2024-08-01-preview"
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

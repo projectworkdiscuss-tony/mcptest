@@ -1,0 +1,10 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: sap-fit-gap-analysis-agent
+  version: 1.0.0
+  description: SAP Enterprise Architect AI Agent for automated Fit-Gap Analysis across the full SAP product suite
+
+assets:
+  - ref: ./assets/sap-fit-gap-analyst-agent/asset.yaml

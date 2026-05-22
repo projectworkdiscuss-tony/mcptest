@@ -1,0 +1,399 @@
+{
+  "servers": {
+    "ekx-rba": {
+      "mcp_server_name": "ibd-mcp-server/ekx_bp_mapping",
+      "description": "SAP EKX Enterprise Knowledge Explorer — maps business challenges to SAP Reference Business Architecture hierarchy",
+      "tools": {
+        "ekx_bp_mapping": {
+          "description": "Map a business challenge to the BP hierarchy in SAP Reference Business Architecture. Returns E2E process, phases, sub-processes, business activities with URIs.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Business challenge or use case description to map to the BP hierarchy"
+              }
+            },
+            "required": ["query"]
+          },
+          "mock_response": {
+            "summary": "The challenge maps to the Source to Pay E2E process, specifically covering Procurement and Invoice Management sub-processes.",
+            "primary_e2e": {
+              "name": "Source to Pay",
+              "code": "E2E-216",
+              "uri": "https://rba.sap.com/e2e/source-to-pay",
+              "phases": [
+                {
+                  "name": "Procurement Execution",
+                  "uri": "https://rba.sap.com/phase/procurement-execution",
+                  "sub_processes": [
+                    {
+                      "name": "Purchase Requisition Management",
+                      "uri": "https://rba.sap.com/bp/purchase-requisition-management",
+                      "business_activities": [
+                        {"name": "Create Purchase Requisition", "uri": "https://rba.sap.com/ba/create-pr"},
+                        {"name": "Approve Purchase Requisition", "uri": "https://rba.sap.com/ba/approve-pr"}
+                      ]
+                    },
+                    {
+                      "name": "Purchase Order Management",
+                      "uri": "https://rba.sap.com/bp/purchase-order-management",
+                      "business_activities": [
+                        {"name": "Create Purchase Order", "uri": "https://rba.sap.com/ba/create-po"},
+                        {"name": "Manage Purchase Order", "uri": "https://rba.sap.com/ba/manage-po"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Invoice Management",
+                  "uri": "https://rba.sap.com/phase/invoice-management",
+                  "sub_processes": [
+                    {
+                      "name": "Supplier Invoice Processing",
+                      "uri": "https://rba.sap.com/bp/supplier-invoice-processing",
+                      "business_activities": [
+                        {"name": "Receive Supplier Invoice", "uri": "https://rba.sap.com/ba/receive-invoice"},
+                        {"name": "Validate and Post Invoice", "uri": "https://rba.sap.com/ba/validate-invoice"}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "industry_variants": ["Cross-Industry", "Manufacturing", "Retail"],
+            "confidence": 0.92
+          }
+        },
+        "ekx_fit_gap": {
+          "description": "Perform fit-gap analysis for SAP Reference Business Architecture sub-processes. Returns products and solution capabilities covering the given process URIs.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "bp_uris": {
+                "type": "array",
+                "description": "URIs of Business Process sub-processes from ekx_bp_mapping result",
+                "items": {"type": "string"}
+              },
+              "business_challenge": {
+                "type": "string",
+                "description": "Optional description of the business challenge for context"
+              }
+            },
+            "required": ["bp_uris"]
+          },
+          "mock_response": {
+            "total_products": 2,
+            "total_capabilities": 5,
+            "sub_processes": [
+              {
+                "uri": "https://rba.sap.com/bp/purchase-requisition-management",
+                "name": "Purchase Requisition Management",
+                "products": [
+                  {
+                    "name": "SAP S/4HANA",
+                    "version": "2023",
+                    "capabilities": [
+                      {
+                        "name": "Purchase Requisition (ME51N/ME52N)",
+                        "mandatory": true,
+                        "description": "Create, change and approve purchase requisitions with workflow integration"
+                      },
+                      {
+                        "name": "SAP Fiori Launchpad — Manage Purchase Requisitions",
+                        "mandatory": false,
+                        "description": "Self-service requisitioning with catalog integration"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "SAP Ariba Buying",
+                    "version": "Current",
+                    "capabilities": [
+                      {
+                        "name": "Guided Buying",
+                        "mandatory": true,
+                        "description": "Employee self-service procurement with catalog and policy enforcement"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "uri": "https://rba.sap.com/bp/supplier-invoice-processing",
+                "name": "Supplier Invoice Processing",
+                "products": [
+                  {
+                    "name": "SAP S/4HANA",
+                    "version": "2023",
+                    "capabilities": [
+                      {
+                        "name": "Logistics Invoice Verification (MIRO)",
+                        "mandatory": true,
+                        "description": "3-way match and invoice posting with tolerance checks"
+                      },
+                      {
+                        "name": "SAP Document and Reporting Compliance",
+                        "mandatory": false,
+                        "description": "E-invoicing compliance for local legal requirements"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ekx_api_discovery": {
+          "description": "Discover SAP APIs from the Business Accelerator Hub for MCP generation. Returns structured results with ORD IDs and pre-signed download links.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Business use case or API search terms"
+              }
+            },
+            "required": ["query"]
+          },
+          "mock_response": {
+            "apis": [
+              {
+                "title": "Supplier Invoice - Read (A2X)",
+                "ordId": "sap.s4:apiResource:CE_SUPPLIERINVOICE_0001:v1",
+                "description": "Reads supplier invoice header and item data from SAP S/4HANA",
+                "type": "OData V4",
+                "downloadLink": "https://mock-api-hub.sap.com/specs/supplier-invoice.json"
+              }
+            ],
+            "total_found": 1
+          }
+        }
+      }
+    },
+    "leanix": {
+      "mcp_server_name": "ibd-mcp-server/leanix",
+      "description": "LeanIX Enterprise Architecture Management — query applications, capabilities, and initiatives in the customer landscape",
+      "tools": {
+        "leanix_search_fact_sheet_by_name": {
+          "description": "Search for fact sheets by name with optional type filtering. Returns basic fact sheet information.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The name of the fact sheet to search for"
+              },
+              "fact_sheet_type": {
+                "type": "string",
+                "description": "The type of fact sheet to search for (e.g. Application, BusinessCapability)"
+              },
+              "page_size": {
+                "type": "integer",
+                "description": "Number of results per page"
+              }
+            },
+            "required": ["name"]
+          },
+          "mock_response": {
+            "total_count": 2,
+            "has_next_page": false,
+            "data": [
+              {
+                "id": "bc-001-procurement",
+                "name": "Procurement Management",
+                "displayName": "Procurement Management",
+                "type": "BusinessCapability",
+                "status": "ACTIVE",
+                "description": "Ability to manage end-to-end procurement processes including sourcing, purchasing, and supplier management.",
+                "lxSapReferenceId": {"externalId": "BC-PROC-001"},
+                "strategicImportance": "tier1",
+                "aiPotential": "Efficiency"
+              },
+              {
+                "id": "bc-002-finance",
+                "name": "Accounts Payable",
+                "displayName": "Accounts Payable",
+                "type": "BusinessCapability",
+                "status": "ACTIVE",
+                "description": "Ability to manage supplier invoice processing, payment runs, and AP reconciliation.",
+                "lxSapReferenceId": {"externalId": "BC-FIN-AP-001"},
+                "strategicImportance": "tier1"
+              }
+            ]
+          }
+        },
+        "leanix_get_applications": {
+          "description": "Retrieve and filter Application fact sheets from LeanIX with advanced relationship filtering capabilities.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "application_relations": {
+                "type": "object",
+                "description": "Filter by relations — maps relation name to a RelationFilter with ids"
+              },
+              "lifecycle": {
+                "type": "array",
+                "description": "The lifecycle phase(s) to filter by",
+                "items": {"type": "string"}
+              },
+              "page_size": {
+                "type": "integer",
+                "description": "Number of results per page"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "total_count": 2,
+            "has_next_page": false,
+            "data": [
+              {
+                "id": "app-001-s4hana",
+                "name": "SAP S/4HANA On Premise",
+                "displayName": "SAP S/4HANA On Premise",
+                "type": "Application",
+                "status": "ACTIVE",
+                "lifecycle": {"asString": "active"},
+                "functionalSuitability": "perfect",
+                "technicalSuitability": "adequate",
+                "businessCriticality": "missionCritical",
+                "category": "businessApplication",
+                "description": "Core ERP system covering FI, MM, SD, PP modules. Used across all business units."
+              },
+              {
+                "id": "app-002-ariba",
+                "name": "SAP Ariba Procurement",
+                "displayName": "SAP Ariba Procurement",
+                "type": "Application",
+                "status": "ACTIVE",
+                "lifecycle": {"asString": "active"},
+                "functionalSuitability": "appropriate",
+                "technicalSuitability": "fullyAppropriate",
+                "businessCriticality": "businessCritical",
+                "category": "businessApplication",
+                "description": "SAP Ariba used for strategic sourcing and supplier management. Integrated with S/4HANA via integration suite."
+              }
+            ]
+          }
+        },
+        "leanix_get_fact_sheet_details": {
+          "description": "Get complete fact sheet details including attributes, relations, and custom fields.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "fact_sheet_ids": {
+                "type": "array",
+                "description": "Fact sheet IDs from previous tool responses",
+                "items": {"type": "string"}
+              },
+              "fact_sheet_type": {
+                "type": "string",
+                "description": "Fact sheet type for all IDs"
+              }
+            },
+            "required": ["fact_sheet_ids", "fact_sheet_type"]
+          },
+          "mock_response": {
+            "result": [
+              {
+                "id": "app-001-s4hana",
+                "name": "SAP S/4HANA On Premise",
+                "type": "Application",
+                "status": "ACTIVE",
+                "lifecycle": {"asString": "active"},
+                "functionalSuitability": "perfect",
+                "technicalSuitability": "adequate",
+                "businessCriticality": "missionCritical",
+                "description": "Core ERP covering FI, CO, MM, SD, PP, WM. Running on SAP S/4HANA 2023.",
+                "relProviderApplicationToInterface": {
+                  "edges": [
+                    {"node": {"factSheet": {"id": "intf-001", "displayName": "S4HANA-Ariba Integration", "type": "Interface"}}}
+                  ]
+                },
+                "relApplicationToBusinessCapability": {
+                  "edges": [
+                    {"node": {"factSheet": {"id": "bc-001-procurement", "displayName": "Procurement Management", "type": "BusinessCapability"}}}
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "leanix_get_initiatives": {
+          "description": "Retrieve LeanIX initiative data via workspace relations, including lifecycle states, milestones, and connected architecture elements.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "related_factSheets": {
+                "type": "object",
+                "description": "Dictionary of related fact sheet types to lists of IDs"
+              },
+              "page_size": {
+                "type": "integer",
+                "description": "Number of results per page"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "total_count": 1,
+            "data": [
+              {
+                "id": "init-001-s4-transformation",
+                "name": "S/4HANA Cloud Transformation Program",
+                "displayName": "S/4HANA Cloud Transformation Program",
+                "type": "Initiative",
+                "status": "ACTIVE",
+                "lifecycle": {"asString": "active"},
+                "description": "Multi-year program to migrate from SAP ECC to S/4HANA Cloud Private Edition. Phase 2 includes Procurement and Finance modules.",
+                "relInitiativeToApplication": {
+                  "edges": [
+                    {"node": {"factSheet": {"id": "app-001-s4hana", "displayName": "SAP S/4HANA On Premise"}}}
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ums": {
+      "mcp_server_name": "ibd-mcp-server/ums",
+      "description": "Unified Metadata Service — check for MCP server availability for a given API ORD ID",
+      "tools": {
+        "ums_get_mcp": {
+          "description": "Find MCP servers in the Unified Metadata Store that are associated with a given original API resource.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ordId": {
+                "type": "string",
+                "description": "The ORD ID of the original API resource to look up its associated MCP server"
+              }
+            },
+            "required": ["ordId"]
+          },
+          "mock_response": {
+            "mcp_server_ord_id": "sap.s4:apiResource:CE_SUPPLIERINVOICE_0001_MCP:v1",
+            "title": "Supplier Invoice MCP Server",
+            "description": "MCP server wrapping the Supplier Invoice Read API for tool-based consumption by AI agents",
+            "resource_definition_links": [
+              {"type": "openapi-v3", "url": "https://mock-ums.sap.com/specs/supplier-invoice-mcp.json"}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "sap-fit-gap-analyst-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 3,
+    "total_tools": 8,
+    "generated_from": ["manual — no translation.json or mcp-spec-*.json files available; tools are from ibd-mcp-server external MCP"],
+    "generation_date": "2026-04-28"
+  }
+}
