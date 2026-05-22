@@ -1,0 +1,87 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.successfactors:apiResource:PMGMPerformanceREST:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "sap.mcp/performance_management",
+    "title": "performance_management",
+    "version": "1.0.0",
+    "description": "MCP server for the performance_management service."
+  },
+  "tools": [
+    {
+      "name": "GET_reviewRouteMaps_reviewId",
+      "title": "GET_reviewRouteMaps_reviewId",
+      "description": "Query all the route map steps of a form. With this query, you can get the ID of the step you want to update.",
+      "openApiType": {
+        "path": "/reviewRouteMaps/{reviewId}",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "locale",
+            "description": "the user locale ",
+            "in": "query",
+            "newParameterName": "locale"
+          },
+          {
+            "name": "reviewId",
+            "description": "Form ID",
+            "in": "path",
+            "newParameterName": "reviewid"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_reviewRouteMaps_reviewId_modifySteps",
+      "title": "PATCH_reviewRouteMaps_reviewId_modifySteps",
+      "description": "Update the role for a route map step that is in the modify stage. Only steps that haven't started yet can be updated. To update one of the roles in a multiple-role step, you must provide a full list of user roles in the payload.",
+      "openApiType": {
+        "path": "/reviewRouteMaps/{reviewId}/modifySteps",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": ""
+          },
+          {
+            "name": "reviewId",
+            "description": "Form ID",
+            "in": "path",
+            "newParameterName": "reviewid"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "PATCH_reviewRouteMaps_reviewId_signoffSteps",
+      "title": "PATCH_reviewRouteMaps_reviewId_signoffSteps",
+      "description": "Update the role for a route map step that is in the signature stage. Only steps that haven't started yet can be updated. To update one of the roles in a multiple-role step, you must provide a full list of user roles in the payload.",
+      "openApiType": {
+        "path": "/reviewRouteMaps/{reviewId}/signoffSteps",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": ""
+          },
+          {
+            "name": "reviewId",
+            "description": "Form ID",
+            "in": "path",
+            "newParameterName": "reviewid"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    }
+  ]
+}
