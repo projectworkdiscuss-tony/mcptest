@@ -29,15 +29,29 @@ PORT = int(os.environ.get("PORT", "5000"))
 @click.option("--port", default=PORT)
 def main(host: str, port: int):
     skill = AgentSkill(
-        id="{{AGENT_ID}}",
-        name="{{AGENT_NAME}}",
-        description="{{AGENT_SKILL_DESCRIPTION}}",
-        tags={{AGENT_TAGS}},
-        examples={{AGENT_EXAMPLES}},
+        id="fit-gap-analysis",
+        name="SAP Fit-Gap Analyst",
+        description=(
+            "Accepts customer business requirements, maps them to SAP Reference Business Architecture "
+            "using ekx_bp_mapping, identifies standard SAP coverage via ekx_fit_gap, queries LeanIX "
+            "for customer landscape context, classifies each requirement as Fit/Partial Fit/Gap, "
+            "and generates a complete structured Fit-Gap report with solution recommendations."
+        ),
+        tags=["fit-gap", "sap", "enterprise-architecture", "s4hana", "btp"],
+        examples=[
+            "Analyze my procurement automation requirements for SAP fit",
+            "Identify gaps between our business requirements and standard S/4HANA capabilities",
+            "Generate a fit-gap report for our HR transformation requirements",
+        ],
     )
     agent_card = AgentCard(
-        name="{{AGENT_NAME}}",
-        description="{{AGENT_CARD_DESCRIPTION}}",
+        name="SAP Fit-Gap Analyst",
+        description=(
+            "SAP Enterprise Architect AI Agent that maps customer business requirements to SAP "
+            "Reference Business Architecture, classifies each as Fit / Partial Fit / Gap, recommends "
+            "standard SAP solutions or BTP extensions, and generates structured Markdown Fit-Gap "
+            "reports with Fast Track implementation approaches."
+        ),
         url=os.environ.get("AGENT_PUBLIC_URL", f"http://{host}:{port}/"),
         version="1.0.0",
         default_input_modes=["text", "text/plain"],

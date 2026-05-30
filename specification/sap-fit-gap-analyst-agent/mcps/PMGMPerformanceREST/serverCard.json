@@ -1,0 +1,87 @@
+{
+  "name": "sap.mcp/performance_management",
+  "title": "Performance Management",
+  "version": "1.0.0",
+  "description": "MCP server for SAP SuccessFactors Performance Management. Provides tools to query and update Performance Management form route map steps predefined in a linked route map.",
+  "publisher": {
+    "name": "SAP SE",
+    "url": "https://www.sap.com"
+  },
+  "ordId": "sap.successfactors:apiResource:PMGMPerformanceREST:v1",
+  "sourceApiType": "openapi-v3",
+  "tags": [
+    "successfactors",
+    "performance-management",
+    "hr",
+    "route-map"
+  ],
+  "documentationUrl": "https://help.sap.com/docs/SAP_SUCCESSFACTORS_PERFORMANCE_AND_GOALS/8aaa9ac9177d482e8e6597e509237656/50786a0ba63d4d0cacbd4db7cca2f9d2.html",
+  "authentication": {
+    "type": "bearer"
+  },
+  "tools": [
+    {
+      "name": "GET_reviewRouteMaps_reviewId",
+      "title": "Get Route Map Steps of a Form",
+      "description": "Query all the route map steps of a Performance Management form. Returns step IDs, step types, names, order, current/completed status, and assigned user roles. Use the returned step IDs to identify which step to update.",
+      "parameters": [
+        {
+          "name": "reviewid",
+          "title": "Form ID",
+          "description": "The unique identifier of the Performance Management form.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "title": "Locale",
+          "description": "The user locale for localised response labels (e.g. en_US, de_DE).",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PATCH_reviewRouteMaps_reviewId_modifySteps",
+      "title": "Update Role for a Modify-Stage Step",
+      "description": "Update the assigned user role for a route map step that is in the modify stage. Only steps that have not yet started can be updated. When updating a multiple-role step, the full list of user roles must be provided in the payload.",
+      "parameters": [
+        {
+          "name": "reviewid",
+          "title": "Form ID",
+          "description": "The unique identifier of the Performance Management form.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "title": "Request Body",
+          "description": "JSON payload containing the updated step roles. Must include a 'value' array of reviewRouteStep objects with stepId, stepType, userId, and/or userRole.",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PATCH_reviewRouteMaps_reviewId_signoffSteps",
+      "title": "Update Role for a Signature-Stage Step",
+      "description": "Update the assigned user role for a route map step that is in the signature (sign-off) stage. Only steps that have not yet started can be updated. When updating a multiple-role step, the full list of user roles must be provided in the payload.",
+      "parameters": [
+        {
+          "name": "reviewid",
+          "title": "Form ID",
+          "description": "The unique identifier of the Performance Management form.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "title": "Request Body",
+          "description": "JSON payload containing the updated signoff step roles. Must include a 'value' array of reviewRouteStep objects with stepId, stepType, userId, and/or userRole.",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

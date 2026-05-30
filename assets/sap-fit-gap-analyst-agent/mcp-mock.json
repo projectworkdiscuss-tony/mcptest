@@ -2,7 +2,7 @@
   "servers": {
     "ekx-rba": {
       "mcp_server_name": "ibd-mcp-server/ekx_bp_mapping",
-      "description": "SAP EKX Enterprise Knowledge Explorer — maps business challenges to SAP Reference Business Architecture hierarchy",
+      "description": "SAP EKX Enterprise Knowledge Explorer \u2014 maps business challenges to SAP Reference Business Architecture hierarchy",
       "tools": {
         "ekx_bp_mapping": {
           "description": "Map a business challenge to the BP hierarchy in SAP Reference Business Architecture. Returns E2E process, phases, sub-processes, business activities with URIs.",
@@ -14,7 +14,9 @@
                 "description": "Business challenge or use case description to map to the BP hierarchy"
               }
             },
-            "required": ["query"]
+            "required": [
+              "query"
+            ]
           },
           "mock_response": {
             "summary": "The challenge maps to the Source to Pay E2E process, specifically covering Procurement and Invoice Management sub-processes.",
@@ -31,16 +33,28 @@
                       "name": "Purchase Requisition Management",
                       "uri": "https://rba.sap.com/bp/purchase-requisition-management",
                       "business_activities": [
-                        {"name": "Create Purchase Requisition", "uri": "https://rba.sap.com/ba/create-pr"},
-                        {"name": "Approve Purchase Requisition", "uri": "https://rba.sap.com/ba/approve-pr"}
+                        {
+                          "name": "Create Purchase Requisition",
+                          "uri": "https://rba.sap.com/ba/create-pr"
+                        },
+                        {
+                          "name": "Approve Purchase Requisition",
+                          "uri": "https://rba.sap.com/ba/approve-pr"
+                        }
                       ]
                     },
                     {
                       "name": "Purchase Order Management",
                       "uri": "https://rba.sap.com/bp/purchase-order-management",
                       "business_activities": [
-                        {"name": "Create Purchase Order", "uri": "https://rba.sap.com/ba/create-po"},
-                        {"name": "Manage Purchase Order", "uri": "https://rba.sap.com/ba/manage-po"}
+                        {
+                          "name": "Create Purchase Order",
+                          "uri": "https://rba.sap.com/ba/create-po"
+                        },
+                        {
+                          "name": "Manage Purchase Order",
+                          "uri": "https://rba.sap.com/ba/manage-po"
+                        }
                       ]
                     }
                   ]
@@ -53,15 +67,25 @@
                       "name": "Supplier Invoice Processing",
                       "uri": "https://rba.sap.com/bp/supplier-invoice-processing",
                       "business_activities": [
-                        {"name": "Receive Supplier Invoice", "uri": "https://rba.sap.com/ba/receive-invoice"},
-                        {"name": "Validate and Post Invoice", "uri": "https://rba.sap.com/ba/validate-invoice"}
+                        {
+                          "name": "Receive Supplier Invoice",
+                          "uri": "https://rba.sap.com/ba/receive-invoice"
+                        },
+                        {
+                          "name": "Validate and Post Invoice",
+                          "uri": "https://rba.sap.com/ba/validate-invoice"
+                        }
                       ]
                     }
                   ]
                 }
               ]
             },
-            "industry_variants": ["Cross-Industry", "Manufacturing", "Retail"],
+            "industry_variants": [
+              "Cross-Industry",
+              "Manufacturing",
+              "Retail"
+            ],
             "confidence": 0.92
           }
         },
@@ -73,14 +97,18 @@
               "bp_uris": {
                 "type": "array",
                 "description": "URIs of Business Process sub-processes from ekx_bp_mapping result",
-                "items": {"type": "string"}
+                "items": {
+                  "type": "string"
+                }
               },
               "business_challenge": {
                 "type": "string",
                 "description": "Optional description of the business challenge for context"
               }
             },
-            "required": ["bp_uris"]
+            "required": [
+              "bp_uris"
+            ]
           },
           "mock_response": {
             "total_products": 2,
@@ -100,7 +128,7 @@
                         "description": "Create, change and approve purchase requisitions with workflow integration"
                       },
                       {
-                        "name": "SAP Fiori Launchpad — Manage Purchase Requisitions",
+                        "name": "SAP Fiori Launchpad \u2014 Manage Purchase Requisitions",
                         "mandatory": false,
                         "description": "Self-service requisitioning with catalog integration"
                       }
@@ -154,7 +182,9 @@
                 "description": "Business use case or API search terms"
               }
             },
-            "required": ["query"]
+            "required": [
+              "query"
+            ]
           },
           "mock_response": {
             "apis": [
@@ -173,7 +203,7 @@
     },
     "leanix": {
       "mcp_server_name": "ibd-mcp-server/leanix",
-      "description": "LeanIX Enterprise Architecture Management — query applications, capabilities, and initiatives in the customer landscape",
+      "description": "LeanIX Enterprise Architecture Management \u2014 query applications, capabilities, and initiatives in the customer landscape",
       "tools": {
         "leanix_search_fact_sheet_by_name": {
           "description": "Search for fact sheets by name with optional type filtering. Returns basic fact sheet information.",
@@ -193,7 +223,9 @@
                 "description": "Number of results per page"
               }
             },
-            "required": ["name"]
+            "required": [
+              "name"
+            ]
           },
           "mock_response": {
             "total_count": 2,
@@ -206,7 +238,9 @@
                 "type": "BusinessCapability",
                 "status": "ACTIVE",
                 "description": "Ability to manage end-to-end procurement processes including sourcing, purchasing, and supplier management.",
-                "lxSapReferenceId": {"externalId": "BC-PROC-001"},
+                "lxSapReferenceId": {
+                  "externalId": "BC-PROC-001"
+                },
                 "strategicImportance": "tier1",
                 "aiPotential": "Efficiency"
               },
@@ -217,7 +251,9 @@
                 "type": "BusinessCapability",
                 "status": "ACTIVE",
                 "description": "Ability to manage supplier invoice processing, payment runs, and AP reconciliation.",
-                "lxSapReferenceId": {"externalId": "BC-FIN-AP-001"},
+                "lxSapReferenceId": {
+                  "externalId": "BC-FIN-AP-001"
+                },
                 "strategicImportance": "tier1"
               }
             ]
@@ -230,12 +266,14 @@
             "properties": {
               "application_relations": {
                 "type": "object",
-                "description": "Filter by relations — maps relation name to a RelationFilter with ids"
+                "description": "Filter by relations \u2014 maps relation name to a RelationFilter with ids"
               },
               "lifecycle": {
                 "type": "array",
                 "description": "The lifecycle phase(s) to filter by",
-                "items": {"type": "string"}
+                "items": {
+                  "type": "string"
+                }
               },
               "page_size": {
                 "type": "integer",
@@ -254,7 +292,9 @@
                 "displayName": "SAP S/4HANA On Premise",
                 "type": "Application",
                 "status": "ACTIVE",
-                "lifecycle": {"asString": "active"},
+                "lifecycle": {
+                  "asString": "active"
+                },
                 "functionalSuitability": "perfect",
                 "technicalSuitability": "adequate",
                 "businessCriticality": "missionCritical",
@@ -267,7 +307,9 @@
                 "displayName": "SAP Ariba Procurement",
                 "type": "Application",
                 "status": "ACTIVE",
-                "lifecycle": {"asString": "active"},
+                "lifecycle": {
+                  "asString": "active"
+                },
                 "functionalSuitability": "appropriate",
                 "technicalSuitability": "fullyAppropriate",
                 "businessCriticality": "businessCritical",
@@ -285,14 +327,19 @@
               "fact_sheet_ids": {
                 "type": "array",
                 "description": "Fact sheet IDs from previous tool responses",
-                "items": {"type": "string"}
+                "items": {
+                  "type": "string"
+                }
               },
               "fact_sheet_type": {
                 "type": "string",
                 "description": "Fact sheet type for all IDs"
               }
             },
-            "required": ["fact_sheet_ids", "fact_sheet_type"]
+            "required": [
+              "fact_sheet_ids",
+              "fact_sheet_type"
+            ]
           },
           "mock_response": {
             "result": [
@@ -301,19 +348,37 @@
                 "name": "SAP S/4HANA On Premise",
                 "type": "Application",
                 "status": "ACTIVE",
-                "lifecycle": {"asString": "active"},
+                "lifecycle": {
+                  "asString": "active"
+                },
                 "functionalSuitability": "perfect",
                 "technicalSuitability": "adequate",
                 "businessCriticality": "missionCritical",
                 "description": "Core ERP covering FI, CO, MM, SD, PP, WM. Running on SAP S/4HANA 2023.",
                 "relProviderApplicationToInterface": {
                   "edges": [
-                    {"node": {"factSheet": {"id": "intf-001", "displayName": "S4HANA-Ariba Integration", "type": "Interface"}}}
+                    {
+                      "node": {
+                        "factSheet": {
+                          "id": "intf-001",
+                          "displayName": "S4HANA-Ariba Integration",
+                          "type": "Interface"
+                        }
+                      }
+                    }
                   ]
                 },
                 "relApplicationToBusinessCapability": {
                   "edges": [
-                    {"node": {"factSheet": {"id": "bc-001-procurement", "displayName": "Procurement Management", "type": "BusinessCapability"}}}
+                    {
+                      "node": {
+                        "factSheet": {
+                          "id": "bc-001-procurement",
+                          "displayName": "Procurement Management",
+                          "type": "BusinessCapability"
+                        }
+                      }
+                    }
                   ]
                 }
               }
@@ -345,11 +410,20 @@
                 "displayName": "S/4HANA Cloud Transformation Program",
                 "type": "Initiative",
                 "status": "ACTIVE",
-                "lifecycle": {"asString": "active"},
+                "lifecycle": {
+                  "asString": "active"
+                },
                 "description": "Multi-year program to migrate from SAP ECC to S/4HANA Cloud Private Edition. Phase 2 includes Procurement and Finance modules.",
                 "relInitiativeToApplication": {
                   "edges": [
-                    {"node": {"factSheet": {"id": "app-001-s4hana", "displayName": "SAP S/4HANA On Premise"}}}
+                    {
+                      "node": {
+                        "factSheet": {
+                          "id": "app-001-s4hana",
+                          "displayName": "SAP S/4HANA On Premise"
+                        }
+                      }
+                    }
                   ]
                 }
               }
@@ -360,7 +434,7 @@
     },
     "ums": {
       "mcp_server_name": "ibd-mcp-server/ums",
-      "description": "Unified Metadata Service — check for MCP server availability for a given API ORD ID",
+      "description": "Unified Metadata Service \u2014 check for MCP server availability for a given API ORD ID",
       "tools": {
         "ums_get_mcp": {
           "description": "Find MCP servers in the Unified Metadata Store that are associated with a given original API resource.",
@@ -372,15 +446,161 @@
                 "description": "The ORD ID of the original API resource to look up its associated MCP server"
               }
             },
-            "required": ["ordId"]
+            "required": [
+              "ordId"
+            ]
           },
           "mock_response": {
             "mcp_server_ord_id": "sap.s4:apiResource:CE_SUPPLIERINVOICE_0001_MCP:v1",
             "title": "Supplier Invoice MCP Server",
             "description": "MCP server wrapping the Supplier Invoice Read API for tool-based consumption by AI agents",
             "resource_definition_links": [
-              {"type": "openapi-v3", "url": "https://mock-ums.sap.com/specs/supplier-invoice-mcp.json"}
+              {
+                "type": "openapi-v3",
+                "url": "https://mock-ums.sap.com/specs/supplier-invoice-mcp.json"
+              }
             ]
+          }
+        }
+      }
+    },
+    "performance_management": {
+      "mcp_server_name": "sap.mcp/performance_management",
+      "description": "SAP SuccessFactors Performance Management REST API \u2014 query and update Performance Management form route map steps",
+      "tools": {
+        "GET_reviewRouteMaps_reviewId": {
+          "description": "Query all the route map steps of a form. With this query, you can get the ID of the step you want to update.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "reviewid": {
+                "type": "string",
+                "description": "Form ID"
+              },
+              "locale": {
+                "type": "string",
+                "description": "The user locale"
+              }
+            },
+            "required": [
+              "reviewid"
+            ]
+          },
+          "mock_response": {
+            "reviewId": "FORM-2024-001",
+            "title": "Annual Performance Review 2024",
+            "steps": [
+              {
+                "stepId": "step-01",
+                "stepName": "Self Assessment",
+                "stage": "modify",
+                "status": "not_started",
+                "roles": [
+                  {
+                    "userId": "emp001",
+                    "roleType": "employee"
+                  }
+                ]
+              },
+              {
+                "stepId": "step-02",
+                "stepName": "Manager Review",
+                "stage": "modify",
+                "status": "not_started",
+                "roles": [
+                  {
+                    "userId": "mgr001",
+                    "roleType": "manager"
+                  }
+                ]
+              },
+              {
+                "stepId": "step-03",
+                "stepName": "Final Approval",
+                "stage": "signoff",
+                "status": "not_started",
+                "roles": [
+                  {
+                    "userId": "hr001",
+                    "roleType": "hr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "PATCH_reviewRouteMaps_reviewId_modifySteps": {
+          "description": "Update the role for a route map step that is in the modify stage. Only steps that haven't started yet can be updated.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "reviewid": {
+                "type": "string",
+                "description": "Form ID"
+              },
+              "body": {
+                "type": "string",
+                "description": "Request body with updated step roles (JSON)"
+              }
+            },
+            "required": [
+              "reviewid",
+              "body"
+            ]
+          },
+          "mock_response": {
+            "success": true,
+            "reviewId": "FORM-2024-001",
+            "updatedStep": {
+              "stepId": "step-01",
+              "stepName": "Self Assessment",
+              "stage": "modify",
+              "status": "not_started",
+              "roles": [
+                {
+                  "userId": "emp002",
+                  "roleType": "employee"
+                }
+              ]
+            },
+            "message": "Step roles updated successfully."
+          }
+        },
+        "PATCH_reviewRouteMaps_reviewId_signoffSteps": {
+          "description": "Update the role for a route map step that is in the signature stage. Only steps that haven't started yet can be updated.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "reviewid": {
+                "type": "string",
+                "description": "Form ID"
+              },
+              "body": {
+                "type": "string",
+                "description": "Request body with updated signoff step roles (JSON)"
+              }
+            },
+            "required": [
+              "reviewid",
+              "body"
+            ]
+          },
+          "mock_response": {
+            "success": true,
+            "reviewId": "FORM-2024-001",
+            "updatedStep": {
+              "stepId": "step-03",
+              "stepName": "Final Approval",
+              "stage": "signoff",
+              "status": "not_started",
+              "roles": [
+                {
+                  "userId": "hr002",
+                  "roleType": "hr"
+                }
+              ]
+            },
+            "message": "Signoff step roles updated successfully."
           }
         }
       }
@@ -391,9 +611,11 @@
     "created_for_agent": "sap-fit-gap-analyst-agent",
     "mock_mode": true,
     "deterministic": true,
-    "total_servers": 3,
-    "total_tools": 8,
-    "generated_from": ["manual — no translation.json or mcp-spec-*.json files available; tools are from ibd-mcp-server external MCP"],
-    "generation_date": "2026-04-28"
+    "total_servers": 4,
+    "total_tools": 11,
+    "generated_from": [
+      "manual \u2014 tools from ibd-mcp-server external MCP + PMGMPerformanceREST translation.json"
+    ],
+    "generation_date": "2026-05-22"
   }
 }

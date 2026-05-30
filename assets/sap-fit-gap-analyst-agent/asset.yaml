@@ -30,6 +30,10 @@ agentCard:
         description: >
           After report generation, answers follow-up questions about specific requirements,
           classifications, or recommendations using retained session context.
+    mcpServers:
+      - name: sap.mcp/performance_management
+        serverCard: ../../specification/sap-fit-gap-analyst-agent/mcps/PMGMPerformanceREST/serverCard.json
+        translationFile: ../../specification/sap-fit-gap-analyst-agent/mcps/PMGMPerformanceREST/translation.json
   authentication:
     type: bearer
   streaming:
